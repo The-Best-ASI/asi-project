@@ -27,3 +27,12 @@ modele, które zawsze zwracają `Charged Off`, więc ich tu nie ma.
 Mierzy to `src/asi_project/system_metrics.py`, wyniki są w summary runów pod `system/*`. Czas to
 `predict()` na całym zbiorze testowym, rozmiar to wszystkie pliki modelu, a pamięć to RSS nowego
 procesu po wczytaniu modelu, czyli razem z interpreterem i bibliotekami.
+
+## Wybór modelu produkcyjnego
+
+Wybieramy `ag_strong_deployment` (run `toai2xyi`). Ma o ok. 0,01 niższy recall niż `ag_fast_medium`,
+czyli przeocza 1211 zamiast 1157 z 4528 `Charged Off`, ale lepsze F1 i precision. Do tego artefakt
+jest ok. 450 razy mniejszy, predykcja ok. 8 razy szybsza, a proces zajmuje o 43 MB mniej pamięci.
+
+Baseline jest najmniejszy i najszybszy, tylko że przeocza 1983 niespłacone kredyty, o 772 więcej niż
+wybrany model.
