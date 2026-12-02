@@ -15,3 +15,15 @@ Metryka główna to recall klasy `Charged Off`.
 Oba AutoGluony trenowaliśmy z `eval_metric: f1` ustawionym lokalnie, mimo że w
 `conf/base/parameters.yml` jest `recall`. Wcześniejsze runy z `recall` (na starszym kodzie) dały
 modele, które zawsze zwracają `Charged Off`, więc ich tu nie ma.
+
+## Metryka główna a koszt uruchomienia modelu
+
+| Model | Recall | Czas predykcji 16 400 wierszy [s] | Rozmiar artefaktu [MB] | Pamięć po wczytaniu [MB] |
+|---|---|---|---|---|
+| `logistic_regression` (baseline) | 0,562 | 0,047 | 0,01 | 175,04 |
+| `ag_fast_medium` | **0,744** | 0,825 | 708,91 | 252,02 |
+| `ag_strong_deployment` | 0,733 | 0,102 | 1,56 | 209,12 |
+
+Mierzy to `src/asi_project/system_metrics.py`, wyniki są w summary runów pod `system/*`. Czas to
+`predict()` na całym zbiorze testowym, rozmiar to wszystkie pliki modelu, a pamięć to RSS nowego
+procesu po wczytaniu modelu, czyli razem z interpreterem i bibliotekami.
