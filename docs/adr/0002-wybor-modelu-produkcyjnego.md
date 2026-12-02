@@ -3,7 +3,7 @@
 - **Status:** proponowany
 - **Sprint:** S3
 - **Autor:** Tomasz Nehring
-- **Recenzent:** imię i nazwisko (do uzupełnienia przez osobę robiącą review)
+- **Recenzent:** Jakub Baliński
 
 ## Kontekst
 
@@ -43,7 +43,8 @@ bardziej niż ten ułamek recallu.
 Baseline ma recall 0,562.
 
 Dalej przekazujemy model jako pakiet z `model_package.py`: podkatalog `model/` z zapisanym
-`TabularPredictor` i plik `metadata.json` (cechy, target, metryki, Git SHA, wersje bibliotek). Pakiet
+`TabularPredictor` i plik `metadata.json` (cechy, target, klasa pozytywna, metryki, Git SHA,
+fingerprint danych, wersje bibliotek). Pakiet
 trafi do W&B jako artefakt z aliasem `production`, a API wczyta go przez `load_model_package()`.
 
 ## Odrzucone alternatywy
