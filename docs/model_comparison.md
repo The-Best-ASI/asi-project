@@ -36,3 +36,5 @@ jest ok. 450 razy mniejszy, predykcja ok. 8 razy szybsza, a proces zajmuje o 43 
 
 Baseline jest najmniejszy i najszybszy, tylko że przeocza 1983 niespłacone kredyty, o 772 więcej niż
 wybrany model.
+
+Więcej o decyzji w [ADR-2](adr/0002-wybor-modelu-produkcyjnego.md).
