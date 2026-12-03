@@ -5,11 +5,11 @@
 ## Model
 
 - Typ modelu i jego wersja (alias `production` w W&B): AutoGluon, konfiguracja
-  `ag_strong_deployment`, najlepszy model `LightGBM_BAG_L1_FULL` z runu `toai2xyi`. Uzasadnienie
-  wyboru jest w [porównaniu modeli](model_comparison.md).
-  TODO (#46-#48): wersja artefaktu z aliasem `production`, gdy będzie w W&B. Jeśli pakiet powstanie
-  z nowego treningu, zaktualizować też run i metryki.
-- Data utworzenia i autor runu: 26.11.2026, `sokolowskipiotr297` w W&B.
+  `ag_strong_deployment`, najlepszy model `LightGBM_BAG_L1_FULL`, wersja pakietu `1.0.0`.
+  Opublikowany jako W&B Artifact `the-best-asi/wb-baseline/model-package:v0` z aliasem `production`
+  (run treningowy `mjtinod1`, run publikacji `k2hri19q`). Uzasadnienie wyboru konfiguracji jest w
+  [porównaniu modeli](model_comparison.md).
+- Data utworzenia i autor runu: 03.12.2026, `garnaalpak` w W&B.
 
 ## Przeznaczenie
 
@@ -29,23 +29,23 @@
 
 ## Metryki
 
-- Metryka główna na zbiorze testowym, w porównaniu z DummyClassifier: recall `Charged Off` 0,733,
+- Metryka główna na zbiorze testowym, w porównaniu z DummyClassifier: recall `Charged Off` 0,803,
   Dummy ma 0, baseline LogisticRegression 0,562.
-- Pozostałe metryki i macierz pomyłek: precision 0,403, F1 0,520, accuracy 0,627. TN 6965,
-  FP 4907, FN 1211, TP 3317.
+- Pozostałe metryki i macierz pomyłek: precision 0,385, F1 0,520, accuracy 0,591. TN 6058,
+  FP 5814, FN 890, TP 3638. Metryki systemowe: czas predykcji 16 400 wierszy 0,182 s, rozmiar
+  artefaktu 11,25 MB, pamięć po wczytaniu 176,87 MB.
 
 ## Ograniczenia i ryzyka
 
 - Ograniczenia danych (z `docs/datasets.md`): zbiór z Kaggle z 2017 r., licencja „Unknown”, bez
   opisu pochodzenia, więc nie wiemy, z jakiego banku i okresu są dane.
-- Znane błędy i sytuacje, w których model zawodzi: dużo fałszywych alarmów, 4907 spłaconych
-  kredytów oznacza jako `Charged Off`, a 1211 niespłaconych przepuszcza. Etykiety są tylko dla
+- Znane błędy i sytuacje, w których model zawodzi: dużo fałszywych alarmów, 5814 spłaconych
+  kredytów oznacza jako `Charged Off`, a 890 niespłaconych przepuszcza. Etykiety są tylko dla
   udzielonych kredytów, a `Annual Income` i `Home Ownership` mogą zastępować płeć czy wiek, więcej
   w EDA.
 
 ## Wersje
 
 - Wersje bibliotek modelu i git SHA treningu: python 3.11.18, autogluon.tabular 1.6.3,
-  scikit-learn 1.7.2, pandas 2.3.3, numpy 2.2.6, git SHA `5f0a146` (ten sam kod co `97eebbf`
-  na `main`). Runy trenowaliśmy z `eval_metric: f1` ustawionym lokalnie, w repo jest `recall`.
-  Na starszym kodzie dwa runy z `recall` dały same `Charged Off`.
+  scikit-learn 1.7.2, pandas 2.3.3, numpy 2.2.6, wandb 0.30.0, git SHA `d266c1b` (z `eval_metric: f1`
+  w `conf/base/parameters.yml`).
