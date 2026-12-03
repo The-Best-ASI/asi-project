@@ -49,7 +49,7 @@ autogluon:
   enabled: true
   target_column: "Loan Status"
   positive_class: "Charged Off"
-  eval_metric: "recall"
+  eval_metric: "f1"
   save_path: "data/06_models/autogluon"
   configs:
     - name: "ag_fast_medium"
@@ -61,3 +61,11 @@ autogluon:
       time_limit: 180
       optimize_for_deployment: true
       dynamic_stacking: false
+
+production_model:
+  name: "ag_strong_deployment"
+  model_type: "autogluon"
+  model_version: "1.0.0"
+  package_dir: "data/06_models/production_package"
+  artifact_name: "model-package"
+  artifact_alias: "production"
