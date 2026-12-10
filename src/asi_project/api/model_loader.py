@@ -21,7 +21,7 @@ def load_production_model(
     if package_dir is not None:
         return load_model_package(Path(package_dir), contract=contract)
 
-    env_dir = os.environ.get("MODEL_PACKAGE_DIR").strip()
+    env_dir = os.environ.get("MODEL_PACKAGE_DIR", "").strip()
     if env_dir:
         return load_model_package(Path(env_dir), contract=contract)
 

@@ -1,4 +1,4 @@
-"""Aplikacja FastAPI"""
+"""Aplikacja FastAPI udostępniająca model produkcyjny."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -12,6 +12,7 @@ from asi_project.api.schemas import HealthResponse, PersistenceMode
 
 DEFAULT_MODEL_VERSION = "not-loaded"
 DEFAULT_PERSISTENCE_MODE: PersistenceMode = "disabled"
+API_VERSION = "0.1.0"
 
 
 def create_app(
@@ -22,6 +23,7 @@ def create_app(
     auto_load_model: bool = True,
     persistence_mode: PersistenceMode = DEFAULT_PERSISTENCE_MODE,
 ) -> FastAPI:
+    """Tworzy instancję aplikacji FastAPI z jednorazowym ładowaniem modelu."""
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
@@ -34,7 +36,7 @@ def create_app(
 
     application = FastAPI(
         title="ASI Bank Loan Default Prediction API",
-        version="0.1.0",
+        version=API_VERSION,
         lifespan=lifespan,
     )
     application.state.model = model
