@@ -23,7 +23,6 @@ def create_app(
     auto_load_model: bool = True,
     persistence_mode: PersistenceMode = DEFAULT_PERSISTENCE_MODE,
 ) -> FastAPI:
-    """Tworzy instancję aplikacji FastAPI z jednorazowym ładowaniem modelu."""
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:

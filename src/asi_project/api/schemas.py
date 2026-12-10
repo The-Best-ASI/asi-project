@@ -8,16 +8,12 @@ PersistenceMode = Literal["sql", "disabled"]
 
 
 class HealthResponse(BaseModel):
-    """Odpowiedź endpointu diagnostycznego GET /healthz."""
-
     status: Literal["ok"]
     model_version: str = Field(..., min_length=1)
     persistence: PersistenceMode
 
 
 class PredictRequest(BaseModel):
-    """Schemat wejścia POST /predict zgodny z ALLOWED FEATURES w project.yaml."""
-
     model_config = ConfigDict(populate_by_name=True)
 
     current_loan_amount: float = Field(..., gt=0, alias="Current Loan Amount")
@@ -42,8 +38,6 @@ class PredictRequest(BaseModel):
 
 
 class PredictResponse(BaseModel):
-    """Odpowiedź endpointu POST /predict."""
-
     prediction: int = Field(..., ge=0, le=1)
     positive_probability: float = Field(..., ge=0.0, le=1.0)
     model_version: str = Field(..., min_length=1)
