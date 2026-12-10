@@ -6,6 +6,7 @@ from asi_project.api.schemas import HealthResponse, PersistenceMode
 
 DEFAULT_MODEL_VERSION = "not-loaded"
 DEFAULT_PERSISTENCE_MODE: PersistenceMode = "disabled"
+API_VERSION = "0.1.0"
 
 
 def create_app(
@@ -15,7 +16,7 @@ def create_app(
 ) -> FastAPI:
     application = FastAPI(
         title="ASI Bank Loan Default Prediction API",
-        version="0.1.0",
+        version=API_VERSION,
     )
     application.state.model_version = model_version
     application.state.persistence_mode = persistence_mode
