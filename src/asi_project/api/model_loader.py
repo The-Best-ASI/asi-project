@@ -4,10 +4,24 @@ import os
 from pathlib import Path
 from typing import Any
 
+import yaml
+
 from asi_project.config import find_repo_root, get_contract, load_project_config
 from asi_project.model_package import load_model_package
 
-DEFAULT_PACKAGE_REL_PATH = Path("data/06_models/production_package")
+FALLBACK_PACKAGE_REL_PATH = "data/06_models/production_package"
+
+
+def _default_package_dir(root: Path) -> Path:
+    params_path = root / "conf/base/parameters.yml"
+    if params_path.is_file():
+        params = yaml.safe_load(params_path.read_text(encoding="utf-8")) or {}
+        prod = params.get("production_model", {})
+        rel_path = prod.get("package_dir") or FALLBACK_PACKAGE_REL_PATH
+    else:
+        rel_path = FALLBACK_PACKAGE_REL_PATH
+
+    return root / Path(rel_path)
 
 
 def load_production_model(
@@ -25,7 +39,7 @@ def load_production_model(
     if env_dir:
         return load_model_package(Path(env_dir), contract=contract)
 
-    default_dir = root / DEFAULT_PACKAGE_REL_PATH
+    default_dir = _default_package_dir(root)
     if not default_dir.exists():
         return None, {}
 

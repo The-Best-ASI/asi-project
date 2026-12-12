@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from fastapi.testclient import TestClient
 
 from asi_project.api.main import app, create_app
@@ -30,7 +32,10 @@ def test_healthz_reflects_injected_state() -> None:
 
 
 def test_exported_app_healthz() -> None:
-    with TestClient(app) as client:
+    with (
+        patch("asi_project.api.main.load_production_model", return_value=(None, {})),
+        TestClient(app) as client,
+    ):
         response = client.get("/healthz")
 
     assert response.status_code == 200

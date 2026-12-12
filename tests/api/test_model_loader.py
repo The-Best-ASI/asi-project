@@ -1,7 +1,6 @@
 from pathlib import Path
 from unittest.mock import patch
 
-import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
@@ -9,38 +8,6 @@ from pydantic import ValidationError
 from asi_project.api import model_loader
 from asi_project.api.main import create_app
 from asi_project.api.schemas import PredictRequest
-from asi_project.config import get_contract, load_project_config
-from asi_project.data import filter_training_rows, make_xy, normalize_input
-from asi_project.metrics import compute_metrics
-from asi_project.model import build_baseline_pipeline
-from asi_project.model_package import build_metadata, save_model_package
-
-
-def _build_test_package(repo_root: Path, pkg_dir: Path) -> Path:
-    config = load_project_config(repo_root)
-    contract = get_contract(config)
-    sample = filter_training_rows(
-        normalize_input(pd.read_csv(config.ci_sample_path)),
-        contract,
-    )
-    X, y = make_xy(sample, contract, config.model_features)
-    pipeline = build_baseline_pipeline(
-        list(config.numeric_features),
-        list(config.categorical_features),
-    )
-    pipeline.fit(X, y)
-    metrics = compute_metrics(y, pipeline.predict(X))
-    metadata = build_metadata(
-        contract=contract,
-        config=config,
-        metrics=metrics,
-        model_type="sklearn",
-        model_version="1.0.0-test",
-        features=config.model_features,
-        git_sha="deadbeef1234",
-        data_fingerprint="a" * 64,
-    )
-    return save_model_package(pipeline, metadata, pkg_dir, contract=contract)
 
 
 def test_predict_request_validates_contract() -> None:
@@ -71,9 +38,8 @@ def test_predict_request_validates_contract() -> None:
         PredictRequest.model_validate({"Current Loan Amount": "not-a-number"})
 
 
-def test_model_loads_once_at_startup(repo_root: Path, tmp_path: Path) -> None:
-    pkg_dir = _build_test_package(repo_root, tmp_path / "pkg")
-    app = create_app(model_package_dir=pkg_dir)
+def test_model_loads_once_at_startup(model_package_dir: Path) -> None:
+    app = create_app(model_package_dir=model_package_dir)
 
     with patch(
         "asi_project.api.model_loader.load_model_package",
