@@ -5,10 +5,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request, status
 
 from asi_project.api.model_loader import load_production_model
-from asi_project.api.schemas import HealthResponse, PersistenceMode
+from asi_project.api.predict import run_single_prediction
+from asi_project.api.schemas import HealthResponse, PersistenceMode, PredictRequest, PredictResponse
 
 DEFAULT_MODEL_VERSION = "not-loaded"
 DEFAULT_PERSISTENCE_MODE: PersistenceMode = "disabled"
@@ -39,6 +40,7 @@ def create_app(
         lifespan=lifespan,
     )
     application.state.model = model
+    application.state.model_metadata = {}
     application.state.model_version = model_version
     application.state.persistence_mode = persistence_mode
 
@@ -48,6 +50,21 @@ def create_app(
             status="ok",
             model_version=request.app.state.model_version,
             persistence=request.app.state.persistence_mode,
+        )
+
+    @application.post("/predict", response_model=PredictResponse, tags=["prediction"])
+    def predict(payload: PredictRequest, request: Request) -> PredictResponse:
+        if request.app.state.model is None:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Model Not Loaded"
+            )
+
+        metadata = getattr(request.app, "model_metadata", {}) or {}
+        return run_single_prediction(
+            payload,
+            model=request.app.state.model,
+            model_version=request.app.state.model_version,
+            feature_columns=metadata.get("features"),
         )
 
     return application
