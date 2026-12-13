@@ -23,7 +23,6 @@ def run_single_prediction(
     model_version: str,
     feature_columns: Sequence[str] | None = None,
 ) -> PredictResponse:
-    """Normalizuje pojedynczy rekord przez normalize_input i zwraca predykcję."""
     raw_df = pd.DataFrame([payload.model_dump(by_alias=True)])
     clean_df = normalize_input(normalize_column_names(raw_df))
 
