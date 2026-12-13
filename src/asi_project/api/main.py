@@ -31,6 +31,7 @@ def create_app(
             loaded_model, metadata = load_production_model(model_package_dir)
             if loaded_model is not None:
                 application.state.model = loaded_model
+                application.state.model_metadata = metadata
                 application.state.model_version = str(metadata.get("model_version", model_version))
         yield
 
@@ -59,7 +60,7 @@ def create_app(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Model Not Loaded"
             )
 
-        metadata = getattr(request.app, "model_metadata", {}) or {}
+        metadata = getattr(request.app.state, "model_metadata", {}) or {}
         return run_single_prediction(
             payload,
             model=request.app.state.model,
