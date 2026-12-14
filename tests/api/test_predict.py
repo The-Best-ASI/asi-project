@@ -6,7 +6,11 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from asi_project.api import predict as predict_module
+from asi_project.api.auth import API_KEY_HEADER_NAME
 from asi_project.api.main import create_app
+
+TEST_API_KEY = "test-secret-api-key"
+AUTH_HEADERS = {API_KEY_HEADER_NAME: TEST_API_KEY}
 
 SAMPLE_PAYLOAD = {
     "Current Loan Amount": 99999999.0,
@@ -29,17 +33,21 @@ SAMPLE_PAYLOAD = {
 
 
 def test_predict_returns_503_when_model_not_loaded() -> None:
-    app = create_app(auto_load_model=False)
+    app = create_app(auto_load_model=False, api_key=TEST_API_KEY)
     with TestClient(app) as client:
-        response = client.post("/predict", json=SAMPLE_PAYLOAD)
+        response = client.post("/predict", json=SAMPLE_PAYLOAD, headers=AUTH_HEADERS)
 
     assert response.status_code == 503
 
 
 def test_predict_returns_422_on_invalid_payload() -> None:
-    app = create_app(auto_load_model=False)
+    app = create_app(auto_load_model=False, api_key=TEST_API_KEY)
     with TestClient(app) as client:
-        response = client.post("/predict", json={"Current Loan Amount": "invalid"})
+        response = client.post(
+            "/predict",
+            json={"Current Loan Amount": "invalid"},
+            headers=AUTH_HEADERS,
+        )
 
     assert response.status_code == 422
 
@@ -47,7 +55,7 @@ def test_predict_returns_422_on_invalid_payload() -> None:
 def test_predict_normalizes_input_and_returns_prediction(
     model_package_dir: Path,
 ) -> None:
-    app = create_app(model_package_dir=model_package_dir)
+    app = create_app(model_package_dir=model_package_dir, api_key=TEST_API_KEY)
 
     with (
         patch(
@@ -61,7 +69,7 @@ def test_predict_normalizes_input_and_returns_prediction(
             "predict",
             wraps=app.state.model.predict,
         ) as spy_predict:
-            response = client.post("/predict", json=SAMPLE_PAYLOAD)
+            response = client.post("/predict", json=SAMPLE_PAYLOAD, headers=AUTH_HEADERS)
 
     spy_normalize.assert_called_once()
     spy_predict.assert_called_once()

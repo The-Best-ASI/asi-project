@@ -1,13 +1,16 @@
 from unittest.mock import patch
 
+import pytest
 from fastapi.testclient import TestClient
 
 from asi_project.api.main import app, create_app
+from asi_project.api.settings import Settings
 
 
-def test_healthz_returns_default_status() -> None:
-    app = create_app(auto_load_model=False)
-    with TestClient(app) as client:
+def test_healthz_returns_default_status(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("PERSISTENCE_MODE", raising=False)
+    app_instance = create_app(settings=Settings(_env_file=None), auto_load_model=False)
+    with TestClient(app_instance) as client:
         response = client.get("/healthz")
 
     assert response.status_code == 200
@@ -19,8 +22,12 @@ def test_healthz_returns_default_status() -> None:
 
 
 def test_healthz_reflects_injected_state() -> None:
-    app = create_app(model_version="1.0.0", persistence_mode="sql", auto_load_model=False)
-    with TestClient(app) as client:
+    app_instance = create_app(
+        model_version="1.0.0",
+        persistence_mode="sql",
+        auto_load_model=False,
+    )
+    with TestClient(app_instance) as client:
         response = client.get("/healthz")
 
     assert response.status_code == 200
@@ -42,5 +49,5 @@ def test_exported_app_healthz() -> None:
     assert response.json() == {
         "status": "ok",
         "model_version": "not-loaded",
-        "persistence": "disabled",
+        "persistence": app.state.persistence_mode,
     }
