@@ -1,6 +1,7 @@
 """Wspólne fikstury dla testów API."""
 
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 import pytest
@@ -10,6 +11,31 @@ from asi_project.data import filter_training_rows, make_xy, normalize_input
 from asi_project.metrics import compute_metrics
 from asi_project.model import build_baseline_pipeline
 from asi_project.model_package import build_metadata, save_model_package
+
+SAMPLE_PREDICT_PAYLOAD: dict[str, Any] = {
+    "Current Loan Amount": 99999999.0,
+    "Credit Score": 720.0,
+    "Annual Income": 85000.0,
+    "Monthly Debt": 1200.0,
+    "Years of Credit History": 14.5,
+    "Months since last delinquent": None,
+    "Number of Open Accounts": 8,
+    "Number of Credit Problems": 0,
+    "Current Credit Balance": 15000.0,
+    "Maximum Open Credit": 40000.0,
+    "Bankruptcies": 0,
+    "Tax Liens": 0,
+    "Term": "Short Term",
+    "Years in current job": "5 years",
+    "Home Ownership": "HaveMortgage",
+    "Purpose": "Debt Consolidation",
+}
+
+
+@pytest.fixture
+def sample_payload() -> dict[str, Any]:
+    """Zwraca kopię poprawnego payloadu wejściowego dla POST /predict."""
+    return dict(SAMPLE_PREDICT_PAYLOAD)
 
 
 @pytest.fixture
