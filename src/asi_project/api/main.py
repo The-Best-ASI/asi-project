@@ -1,5 +1,6 @@
 """Aplikacja FastAPI udostępniająca model produkcyjny."""
 
+import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -8,6 +9,7 @@ from typing import Any
 from fastapi import Depends, FastAPI, HTTPException, Request, status
 
 from asi_project.api.auth import require_api_key
+from asi_project.api.logging_utils import configure_prediction_logger, log_prediction
 from asi_project.api.model_loader import load_production_model
 from asi_project.api.predict import run_single_prediction
 from asi_project.api.repository import build_repository
@@ -53,6 +55,8 @@ def create_app(
         finally:
             repository.close()
 
+    configure_prediction_logger()
+
     application = FastAPI(
         title="ASI Bank Loan Default Prediction API",
         version=API_VERSION,
@@ -86,6 +90,7 @@ def create_app(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Model Not Loaded"
             )
 
+        started = time.perf_counter()
         metadata = getattr(request.app.state, "model_metadata", {}) or {}
         result = run_single_prediction(
             payload,
@@ -94,6 +99,13 @@ def create_app(
             feature_columns=metadata.get("features"),
         )
         request.app.state.repository.save(payload.model_dump(by_alias=True), result)
+        log_prediction(
+            prediction=result.prediction,
+            positive_probability=result.positive_probability,
+            model_version=result.model_version,
+            persistence=request.app.state.persistence_mode,
+            latency_ms=(time.perf_counter() - started) * 1000,
+        )
         return result
 
     return application
