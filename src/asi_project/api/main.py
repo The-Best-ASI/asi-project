@@ -10,6 +10,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, status
 from asi_project.api.auth import require_api_key
 from asi_project.api.model_loader import load_production_model
 from asi_project.api.predict import run_single_prediction
+from asi_project.api.repository import build_repository
 from asi_project.api.schemas import HealthResponse, PersistenceMode, PredictRequest, PredictResponse
 from asi_project.api.settings import Settings
 
@@ -44,7 +45,13 @@ def create_app(
                 application.state.model = loaded_model
                 application.state.model_metadata = metadata
                 application.state.model_version = str(metadata.get("model_version", model_version))
-        yield
+
+        repository = build_repository(resolved_persistence_mode, app_settings.database_url)
+        application.state.repository = repository
+        try:
+            yield
+        finally:
+            repository.close()
 
     application = FastAPI(
         title="ASI Bank Loan Default Prediction API",
@@ -80,12 +87,14 @@ def create_app(
             )
 
         metadata = getattr(request.app.state, "model_metadata", {}) or {}
-        return run_single_prediction(
+        result = run_single_prediction(
             payload,
             model=request.app.state.model,
             model_version=request.app.state.model_version,
             feature_columns=metadata.get("features"),
         )
+        request.app.state.repository.save(payload.model_dump(by_alias=True), result)
+        return result
 
     return application
 

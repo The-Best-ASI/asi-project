@@ -1,3 +1,4 @@
+from pathlib import Path
 from unittest.mock import patch
 
 import pytest
@@ -21,8 +22,10 @@ def test_healthz_returns_default_status(monkeypatch: pytest.MonkeyPatch) -> None
     }
 
 
-def test_healthz_reflects_injected_state() -> None:
+def test_healthz_reflects_injected_state(tmp_path: Path) -> None:
+    database_url = f"sqlite:///{tmp_path / 'predictions.db'}"
     app_instance = create_app(
+        settings=Settings(_env_file=None, database_url=database_url),
         model_version="1.0.0",
         persistence_mode="sql",
         auto_load_model=False,
