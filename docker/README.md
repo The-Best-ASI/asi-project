@@ -14,7 +14,13 @@ Na potrzeby Cloud Run obraz API budujemy jako `linux/amd64` (pre-flight w S5, wd
 
 ## Sprint 4 — lokalna weryfikacja kontenera API
 
-Po przygotowaniu `docker/api.Dockerfile` można zbudować obraz poleceniem:
+Obraz zawiera pakiet modelu (ADR-3), więc przed buildem trzeba go pobrać z W&B (po `wandb login`):
+
+```bash
+python -c "from asi_project.model_package import download_model_package_artifact as d; d('the-best-asi/wb-baseline/model-package:production', 'data/06_models/production_package')"
+```
+
+Potem obraz buduje się poleceniem:
 
 ```bash
 docker build -f docker/api.Dockerfile -t asi-api:s4 .
@@ -29,6 +35,9 @@ Sprawdźcie wspólnym smoke testem `/healthz`, `/predict`, zapis rekordu i brak
 publicznego dostępu do `/predict` bez tokenu. Powtórzcie uruchomienie z limitem
 `docker run --memory ...`. Konkretny limit dobierzcie do waszego modelu i zanotujcie
 wynik. **Pełny trening i pobieranie W&B nie są częścią smoke testu API.**
+
+Wynik z 22.12.2026: obraz `asi-api:s4` ma 1,69 GB, a kontener po `/predict` zajmuje ok. 158 MiB
+i działa z `--memory 192m`.
 
 Obraz musi umieć wczytać wybrany model ze Sprintu 3, dlatego wersje bibliotek
 modelowych muszą być zgodne z pakietem modelu; sam `preflight-s4.txt` nie wystarczy.

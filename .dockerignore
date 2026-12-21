@@ -1,0 +1,8 @@
+*
+!constraints.txt
+!requirements/
+!project.yaml
+!conf/base/parameters.yml
+!src/
+!data/06_models/production_package/
+**/__pycache__
