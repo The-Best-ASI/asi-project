@@ -1,0 +1,3 @@
+# Obraz API (docker/api.Dockerfile): biblioteki usługi i AutoGluon w wersji z treningu.
+-r preflight-s4.txt
+autogluon.tabular[lightgbm]==1.6.3
