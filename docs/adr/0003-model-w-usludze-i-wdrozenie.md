@@ -3,7 +3,7 @@
 - **Status:** proponowany
 - **Sprint:** S4 (szkic), uzupełniany w S5 i S6
 - **Autor:** Tomasz Nehring
-- **Recenzent:** todo (recenzent): wypełnić imię i nazwisko
+- **Recenzent:** Piotr Sokołowski
 
 ## Kontekst
 
