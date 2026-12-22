@@ -21,6 +21,7 @@ w W&B (katalog `model/` i `metadata.json`). API wczytuje go raz przy starcie.
 ## Decyzja
 
 Wybieramy **pakiet w obrazie**. Jeden obraz to jedna wersja modelu, a kontener nie potrzebuje internetu i nie łączy się z usługą W&B.
+Pakiet ma tylko 11,25 MB, więc niewiele zwiększa obraz.
 
 | Wielkość | Wartość | Skąd pochodzi |
 |---|---|---|
@@ -37,6 +38,8 @@ Wybieramy **pakiet w obrazie**. Jeden obraz to jedna wersja modelu, a kontener n
 - Kontener nie potrzebuje biblioteki `wandb` ani klucza do W&B.
 - Nowy model wymaga zbudowania nowego obrazu.
 - Maszyna, która buduje obraz, musi mieć dostęp do W&B.
+- W obrazie pakiet leży w domyślnym katalogu `data/06_models/production_package`, reszta `data/`
+  do obrazu nie trafia.
 
 ## Historia
 
