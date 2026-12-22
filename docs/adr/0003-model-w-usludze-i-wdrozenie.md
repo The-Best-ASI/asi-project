@@ -26,7 +26,7 @@ Pakiet ma tylko 11,25 MB, więc niewiele zwiększa obraz.
 | Wielkość | Wartość | Skąd pochodzi |
 |---|---|---|
 | Rozmiar pakietu `production` | 11,25 MB | W&B, model card |
-| Pamięć kontenera po `/predict` | ok. 158 MiB | `docker stats`, `docker/README.md` |
+| Pamięć kontenera po `/predict` | ok. 174 MiB | `docker stats`, `docker/README.md` |
 
 ## Odrzucone alternatywy
 
