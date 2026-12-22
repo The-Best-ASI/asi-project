@@ -31,6 +31,21 @@ i **wolumenem na bazę SQLite**. Ścieżka wolumenu i zmienna `DATABASE_URL` mus
 odpowiadać zaimplementowanej konfiguracji. Do obrazu nie kopiujcie `.env`,
 sekretów, pełnych danych ani lokalnych artefaktów nieprzeznaczonych do wdrożenia.
 
+W `.env` (kopia `.env.example`) ustawiamy `PERSISTENCE_MODE=sql`
+i `DATABASE_URL=sqlite:///./data/sqlite/predictions.db`, potem:
+
+```bash
+docker run --rm --env-file .env -v ./data/sqlite:/app/data/sqlite -p 127.0.0.1:8000:8000 asi-api:s4
+```
+
+Baza zostaje w `data/sqlite` także po usunięciu kontenera. Całego `data/` nie montujemy, bo
+zasłoniłoby model z obrazu. W drugim terminalu uruchamiamy smoke test, który powinien
+wypisać `persistence: sql`:
+
+```bash
+python scripts/smoke_api.py
+```
+
 Sprawdźcie wspólnym smoke testem `/healthz`, `/predict`, zapis rekordu i brak
 publicznego dostępu do `/predict` bez tokenu. Powtórzcie uruchomienie z limitem
 `docker run --memory ...`. Konkretny limit dobierzcie do waszego modelu i zanotujcie
