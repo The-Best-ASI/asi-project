@@ -37,7 +37,7 @@ publicznego dostępu do `/predict` bez tokenu. Powtórzcie uruchomienie z limite
 wynik. **Pełny trening i pobieranie W&B nie są częścią smoke testu API.**
 
 Wynik z 22.12.2026: obraz `asi-api:s4` ma 1,69 GB, a kontener po `/predict` zajmuje ok. 174 MiB
-i działa z `--memory 192m`.
+i działa z `--memory 256m`.
 
 Obraz musi umieć wczytać wybrany model ze Sprintu 3, dlatego wersje bibliotek
 modelowych muszą być zgodne z pakietem modelu; sam `preflight-s4.txt` nie wystarczy.
