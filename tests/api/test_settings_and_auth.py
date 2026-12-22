@@ -108,12 +108,14 @@ def test_env_example_exists_and_contains_expected_keys(repo_root: Path) -> None:
 def test_create_app_uses_settings(
     model_package_dir: Path,
     sample_payload: dict[str, Any],
+    tmp_path: Path,
 ) -> None:
+    database_url = f"sqlite:///{tmp_path / 'custom.db'}"
     settings = Settings(
         _env_file=None,
         api_key="cfg-token",
         persistence_mode="sql",
-        database_url="sqlite:///./custom.db",
+        database_url=database_url,
         model_package_dir=model_package_dir,
     )
     app = create_app(settings=settings)
@@ -132,7 +134,7 @@ def test_create_app_uses_settings(
         "model_version": "1.0.0-test",
         "persistence": "sql",
     }
-    assert app.state.database_url == "sqlite:///./custom.db"
+    assert app.state.database_url == database_url
     assert predict.status_code == 200
 
 
