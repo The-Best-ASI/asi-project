@@ -17,7 +17,7 @@ Na potrzeby Cloud Run obraz API budujemy jako `linux/amd64` (pre-flight w S5, wd
 Obraz zawiera pakiet modelu (ADR-3), więc przed buildem trzeba go pobrać z W&B (po `wandb login`):
 
 ```bash
-python -c "from asi_project.model_package import download_model_package_artifact as d; d('the-best-asi/wb-baseline/model-package:production', 'data/06_models/production_package')"
+python -c "from asi_project.model_package import download_model_package_artifact; download_model_package_artifact('the-best-asi/wb-baseline/model-package:production', 'data/06_models/production_package')"
 ```
 
 Potem obraz buduje się poleceniem:
@@ -36,7 +36,7 @@ publicznego dostępu do `/predict` bez tokenu. Powtórzcie uruchomienie z limite
 `docker run --memory ...`. Konkretny limit dobierzcie do waszego modelu i zanotujcie
 wynik. **Pełny trening i pobieranie W&B nie są częścią smoke testu API.**
 
-Wynik z 22.12.2026: obraz `asi-api:s4` ma 1,69 GB, a kontener po `/predict` zajmuje ok. 174 MiB
+Wynik z 22.12.2026: obraz `asi-api:s4` ma 1,21 GB, a kontener po `/predict` zajmuje ok. 174 MiB
 i działa z `--memory 256m`.
 
 Obraz musi umieć wczytać wybrany model ze Sprintu 3, dlatego wersje bibliotek

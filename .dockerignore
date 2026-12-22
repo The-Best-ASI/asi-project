@@ -6,3 +6,4 @@
 !src/
 !data/06_models/production_package/
 **/__pycache__
+**/*.egg-info

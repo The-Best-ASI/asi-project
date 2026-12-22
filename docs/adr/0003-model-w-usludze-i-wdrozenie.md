@@ -26,7 +26,7 @@ Pakiet ma tylko 11,25 MB, więc niewiele zwiększa obraz.
 | Wielkość | Wartość | Skąd pochodzi |
 |---|---|---|
 | Rozmiar pakietu `production` | 11,25 MB | W&B, model card |
-| Pamięć kontenera po `/predict` | ok. 174 MiB | `docker stats`, `docker/README.md` |
+| Rozmiar obrazu `asi-api:s4` | 1,21 GB | `docker image ls`, `docker/README.md` |
 
 ## Odrzucone alternatywy
 
