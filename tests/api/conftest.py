@@ -1,5 +1,6 @@
 """Wspólne fikstury dla testów API."""
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,8 @@ from asi_project.data import filter_training_rows, make_xy, normalize_input
 from asi_project.metrics import compute_metrics
 from asi_project.model import build_baseline_pipeline
 from asi_project.model_package import build_metadata, save_model_package
+
+os.environ["PERSISTENCE_MODE"] = "disabled"
 
 SAMPLE_PREDICT_PAYLOAD: dict[str, Any] = {
     "Current Loan Amount": 99999999.0,
