@@ -5,5 +5,6 @@
 !conf/base/parameters.yml
 !src/
 !data/06_models/production_package/
+!ui/
 **/__pycache__
 **/*.egg-info
